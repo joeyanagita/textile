@@ -632,6 +632,14 @@ p.body-s { line-height: 1.9; letter-spacing: .045em; }
 
 .camstate { grid-auto-flow: row; align-content: center; gap: 16px; }
 .camstate .camopen { justify-self: center; }
+
+/* shuffle row: never overlap the heading */
+.area-top { align-items: center; gap: 12px; }
+.area-top .label-jp { min-width: 0; }
+.shufflebtn { flex: none; white-space: nowrap; }
+.shufflebtn .ico { box-shadow: none; }
+@media (max-width: 900px) { .area-top .shufflebtn .lb { font-size: 12px; } }
+@media (max-width: 900px) { textarea[data-ans]::placeholder { font-size: 13px; letter-spacing: .01em; } }
 </style>
 </head>
 <body>
@@ -721,8 +729,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
       ${Si.map(([n,s])=>`<div class="tgroup"><span class="body-s c3">${s}</span><div class="chips">${t.tokens[n].map((a,r)=>`<button class="chip ${a.on?"on":""}" data-tok="${n}:${r}">${dt(a.t)}</button>`).join("")}<button class="chip add" data-addtok="${n}">+ \u81EA\u5206\u3067\u8FFD\u52A0</button><button class="ibtn bare sm" data-reroll="${n}" title="\u5225\u306E\u5019\u88DC\u3092\u8868\u793A" aria-label="${s}\u306E\u5225\u306E\u5019\u88DC\u3092\u8868\u793A">${Tt("refresh")}</button></div></div>`).join("")}
     </div>
     <div style="display:flex;flex-direction:column;gap:20px">
-      <div class="area-top"><span class="label-jp">\u8CEA\u554F\u306E\u56DE\u7B54\u306F\u4EFB\u610F\u3067\u3059\u3002\u81EA\u7531\u306B\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002</span>${it("\u8CEA\u554F\u3092\u30B7\u30E3\u30C3\u30D5\u30EB\u3059\u308B","shuffle","text c2 shufflebtn","refresh")}</div>
-      ${t.answers.map((n,s)=>`<div class="q"><span class="body-m"><span class="qmark">Q.</span>${dt(n.q)}</span><textarea class="input-ja" lang="ja" rows="1" data-ans="${s}" placeholder="\u30B9\u30AD\u30C3\u30D7\u3001\u307E\u305F\u306F\u4E00\u884C\u3067">${dt(n.a)}</textarea></div>`).join("")}
+      <div class="area-top"><span class="label-jp">\u8FFD\u52A0\u306E\u8CEA\u554F\uFF08\u4EFB\u610F\u3067\u5165\u529B\uFF09</span>${it("\u8CEA\u554F\u3092\u30B7\u30E3\u30C3\u30D5\u30EB\u3059\u308B","shuffle","text c2 shufflebtn","refresh")}</div>
+      ${t.answers.map((n,s)=>`<div class="q"><span class="body-m"><span class="qmark">Q.</span>${dt(n.q)}</span><textarea class="input-ja" lang="ja" rows="1" data-ans="${s}" placeholder="\u8CEA\u554F\u306E\u56DE\u7B54\u306F\u4EFB\u610F\u3067\u3059\u3002\u81EA\u7531\u306B\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002">${dt(n.a)}</textarea></div>`).join("")}
     </div>
     <div class="future"><div class="future-img" aria-hidden="true"></div><div class="future-body"><p class="future-head"><span class="label-jp">\u30A2\u30AB\u30A6\u30F3\u30C8\u9023\u643A</span><span class="pill">\u4ECA\u5F8C\u5BFE\u5FDC</span></p><p class="body-s" style="margin:0">\u8074\u3044\u3066\u3044\u308B\u97F3\u697D\u3084\u4FDD\u5B58\u3057\u305F\u5834\u6240\u304B\u3089\u3001\u8A00\u8449\u306E\u5019\u88DC\u3092\u63D0\u6848\u3067\u304D\u308B\u3088\u3046\u306B\u3059\u308B\u4E88\u5B9A\u3067\u3059\u3002</p></div></div>
   </div>
