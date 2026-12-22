@@ -1048,6 +1048,11 @@ html, body { overflow-x: clip; }
   .fv-src .fv-chips { align-items: flex-start; }
   .fv-eng { top: 50%; }
 }
+@media (max-width: 900px) {
+  /* anchor the face to the bottom so the photo never ends short; the space above fades to black behind the words */
+  .fv-face { top: auto; bottom: 0; transform: translateX(-50%); -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+  .fv::before { background: linear-gradient(#000, transparent 10%, transparent 92%, rgba(0,0,0,.6)); }
+}
 </style>
 </head>
 <body>
