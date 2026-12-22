@@ -985,71 +985,70 @@ body.menu-open .spm-show-track { animation-play-state: running; }
 @media (min-width: 901px) { .ab-show .spm-show-row { -webkit-mask-image: none; mask-image: none; } }
 .ab-show .spm-show-row { -webkit-mask-image: none; mask-image: none; }
 html, body { overflow-x: clip; }
-/* ======================= Flow visual (How it works lead): before → engine → after ======================= */
-.fv { grid-column: 1 / -1; position: relative; width: 100vw; margin: 0 0 8px calc(50% - 50vw); height: clamp(600px, 48vw, 760px); overflow: hidden; isolation: isolate; }
-.fv-bg { position: absolute; inset: -10%; z-index: -2; background: url(assets/flow/face.jpg) 30% 40% / cover no-repeat, url(assets/flow/textile.jpg) 80% 50% / 60% no-repeat; filter: blur(80px) saturate(.5) brightness(.9); transform: scale(1.15); opacity: .7; }
-.fv::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 90% at 50% 50%, rgba(0,0,0,.15), rgba(0,0,0,.75) 70%, #000 100%); }
-.fv::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(#000, transparent 14%, transparent 86%, #000); }
-.fv-in { height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: minmax(0, 1fr) 104px auto 104px minmax(0, 1fr); align-items: center; }
-.fv-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+/* ======================= Flow visual v2: one face split — before (photo) | after (textile) ======================= */
+.fv { grid-column: 1 / -1; position: relative; width: 100vw; margin: 0 0 8px calc(50% - 50vw); height: clamp(640px, 54vw, 840px); overflow: hidden; isolation: isolate; background: #000; }
+.fv-face { position: absolute; left: 50%; top: 50%; height: 112%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -2; }
+.fv-face img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fv-l { clip-path: inset(0 50% 0 0); filter: contrast(1.04); }
+.fv-r { clip-path: inset(0 0 0 50%); }
+.fv-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(transparent, rgba(242,241,237,.35) 20%, rgba(242,241,237,.35) 80%, transparent); }
+.fv::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, #000 0, rgba(0,0,0,.7) 14%, transparent 34%, transparent 66%, rgba(0,0,0,.7) 86%, #000 100%), linear-gradient(#000, transparent 12%, transparent 84%, #000); }
+.fv-in { position: relative; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
 .fv-label { margin: 0; display: flex; align-items: center; gap: 8px; font: 500 11px/1 var(--mono); letter-spacing: .14em; color: var(--ink); text-transform: uppercase; white-space: nowrap; }
 .fv-label i { width: 3px; height: 3px; border-radius: 50%; background: var(--ink2); }
-.fv-stage { position: relative; width: min(100%, 340px); }
-.fv-photo { position: relative; aspect-ratio: 1; border-radius: var(--r-l); overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(242,241,237,.12), 0 30px 80px rgba(0,0,0,.5); }
-.fv-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fv-src .fv-photo img { filter: grayscale(1) contrast(1.05); }
-/* glass parts — blurred, translucent, thin light edge (ref) on textile radii */
-.glass { position: relative; background: linear-gradient(115deg, rgba(242,241,237,.16), rgba(242,241,237,.04) 42%, rgba(242,241,237,.07)); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); box-shadow: inset 0 0 0 1px rgba(242,241,237,.14); color: var(--ink); }
-.fv-chips { position: absolute; left: -28px; right: -28px; bottom: -26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.fv-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--r-s); font: 500 10.5px/1 var(--mono); letter-spacing: .1em; animation: fvChip 4.8s var(--ease) infinite; animation-delay: calc(var(--k) * .5s); }
-.fv-more { color: var(--ink2); background: rgba(242,241,237,.03); box-shadow: inset 0 0 0 1px rgba(242,241,237,.14); border: 0; }
-.fv-more .fv-ell { margin-left: -2px; }
+.glass { background: linear-gradient(115deg, rgba(242,241,237,.16), rgba(242,241,237,.04) 42%, rgba(242,241,237,.08)); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); box-shadow: inset 0 0 0 1px rgba(242,241,237,.14); color: var(--ink); }
+.fv-side { position: absolute; top: 50%; transform: translateY(-50%); width: 280px; display: flex; flex-direction: column; gap: 18px; }
+.fv-src { left: 32px; }
+.fv-out { right: 32px; align-items: flex-end; text-align: right; }
+.fv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fv-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: var(--r-s); font: 500 10.5px/1 var(--mono); letter-spacing: .1em; animation: fvChip 4.8s var(--ease) infinite; animation-delay: calc(var(--k) * .5s); }
+.fv-more { color: var(--ink2); box-shadow: inset 0 0 0 1px rgba(242,241,237,.14); animation: none; }
 .fv-spark { width: 12px; height: 12px; fill: currentColor; }
-@keyframes fvChip { 0%, 100% { background-color: transparent; } 8% { background-color: rgba(242,241,237,.18); } 24% { background-color: transparent; } }
-/* arrows */
-.fl-arrow { display: block; justify-self: center; color: var(--ink); }
-.fl-arrow svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.fl-arrow svg circle { fill: currentColor; stroke: none; }
-.fl-arrow svg * { vector-effect: non-scaling-stroke; }
-.fl-arrow-h { width: 72px; } .fl-arrow-h svg { width: 72px; height: 12px; }
-.fl-arrow-v { display: none; }
-/* engine */
-.fv-stack { width: 272px; display: flex; flex-direction: column; gap: 10px; }
-.fv-step { height: 62px; border-radius: var(--r-l); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; animation: fvStep 6.4s var(--ease) infinite; animation-delay: calc(var(--n) * 1.6s - 6.4s); }
-.fv-step-t { display: flex; align-items: baseline; gap: 8px; font: 400 14px/1 var(--sans); color: var(--ink); }
-.fv-step-j { font-size: 11px; color: var(--ink2); }
-.fv-dash { display: flex; gap: 4px; } .fv-dash i { width: 14px; height: 2px; border-radius: 1px; background: rgba(242,241,237,.22); } .fv-dash i.on { background: var(--ink); }
-@keyframes fvStep { 0%, 20% { opacity: 1; box-shadow: inset 0 0 0 1px rgba(242,241,237,.5); } 30%, 92% { opacity: .42; } 100% { opacity: 1; } }
-.fv-core { height: 88px; border-radius: var(--r-l); background: var(--ink); color: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.45); margin: 4px 0; }
-.fv-core-logo { display: flex; align-items: center; gap: 8px; font: 600 22px/1 var(--sans); letter-spacing: 0; }
-.fv-core-logo .sym-svg { height: 20px; width: auto; }
-.fv-core-sub { font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #6d6c68; }
-/* output */
-.fv-tag { position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--r-m); font: 400 12px/1 var(--sans); white-space: nowrap; }
+@keyframes fvChip { 0%, 100% { background-color: rgba(242,241,237,0); } 8% { background-color: rgba(242,241,237,.2); } 26% { background-color: rgba(242,241,237,0); } }
+.fv-out-t { margin: 0; font: 400 22px/1.5 var(--sans); letter-spacing: .02em; color: var(--ink); }
+.fv-tag { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 11px; border-radius: var(--r-s); font: 500 10.5px/1 var(--mono); letter-spacing: .1em; }
+/* engine — sits on the seam, below the eyes */
+.fv-eng { position: absolute; left: 50%; top: 45%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.fv-core-row { display: flex; align-items: center; gap: 10px; }
+.fv-arrow svg { display: block; width: 56px; height: 12px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1; }
+.fv-arrow svg circle { fill: var(--ink); stroke: none; }
+.fv-core { height: 48px; padding: 0 18px; border-radius: var(--r-m); background: var(--ink); color: #000; display: flex; align-items: center; box-shadow: 0 16px 48px rgba(0,0,0,.5); }
+.fv-core-logo { display: flex; align-items: center; gap: 7px; font: 600 17px/1 var(--sans); }
+.fv-core-logo .sym-svg { height: 16px; width: auto; }
+/* steps — textile stepper UI (01 IDENTITY …): mono, numbered, raised veil on the active one */
+.fv-steps { list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 2px; width: 200px; border-radius: var(--r-m); background: rgba(10,10,10,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(242,241,237,.1); }
+.fv-step { display: grid; grid-template-columns: 22px auto 1fr; align-items: baseline; gap: 6px; padding: 8px 10px; border-radius: var(--r-s); font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); animation: fvStep 6.4s var(--ease) infinite; animation-delay: calc(var(--n) * 1.6s - 6.4s); }
+.fv-num { color: inherit; }
+.fv-ja { font: 400 10px/1 var(--sans); letter-spacing: .04em; text-transform: none; text-align: right; color: inherit; opacity: .8; }
+@keyframes fvStep { 0%, 22% { color: var(--ink); background: var(--veil2); } 28%, 100% { color: var(--ink3); background: rgba(242,241,237,0); } }
 @media (prefers-reduced-motion: reduce) { .fv-step, .fv-chip { animation: none; } }
+@media (max-width: 1100px) and (min-width: 901px) { .fv-side { width: 220px; } .fv-out-t { font-size: 18px; } }
 @media (max-width: 900px) {
-  .fv { height: auto; margin-bottom: 0; }
-  .fv-in { grid-template-columns: 1fr; padding: 72px 20px 80px; justify-items: center; }
-  .fl-arrow-h { display: none; }
-  .fl-arrow-v { display: block; width: 12px; margin: 44px 0 20px; } .fl-arrow-v svg { width: 12px; height: 56px; }
-  .fv-col { gap: 14px; width: 100%; }
-  .fv-stage { width: min(100%, 280px); }
-  .fv-chips { left: -20px; right: -20px; }
-  .fv-stack { width: min(100%, 300px); }
-  .fv-step { height: 56px; }
-  .fv-core { height: 76px; }
+  .fv { height: auto; padding: 56px 0 64px; }
+  .fv::before { background: linear-gradient(#000, transparent 22%, transparent 74%, #000); }
+  .fv-face { position: relative; left: auto; top: auto; transform: none; width: 100%; height: auto; margin: 18px 0 0; }
+  .fv-in { position: static; padding: 0; display: contents; }
+  .fv-side { position: static; transform: none; width: auto; padding: 0 20px; gap: 14px; }
+  .fv-src { order: -1; }
+  .fv-out { align-items: flex-start; text-align: left; margin-top: 24px; }
+  .fv-out-t { font-size: 18px; }
+  .fv { display: flex; flex-direction: column; }
+  .fv-eng { position: absolute; top: auto; bottom: auto; left: 50%; transform: translate(-50%, 0); }
 }
-/* fv tune: equal heights so the three labels share one baseline; livelier blurred backdrop */
-@media (min-width: 901px) {
-  .fv-stage { width: min(100%, 364px); }
-  .fv-step { height: 58px; } .fv-core { height: 84px; }
-  .fv-col { justify-content: flex-start; }
-}
-.fv-bg { opacity: .95; filter: blur(90px) saturate(.6) brightness(1.15); }
+.fv-face { height: 104%; }
+.fv-eng { top: 47%; }
+.fv-steps { background: rgba(8,8,8,.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.fv-steps-h { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 0 8px; margin-bottom: 2px; border-bottom: 1px solid var(--line-subtle); font: 500 9px/1 var(--mono); letter-spacing: .14em; color: var(--ink2); }
+.fv-steps-h i { width: 2px; height: 2px; border-radius: 50%; background: var(--ink3); }
 @media (max-width: 900px) {
-  .fv-stack { width: min(100%, 280px); gap: 8px; }
-  .fv-step { height: 50px; gap: 7px; } .fv-core { height: 70px; }
-  .fl-arrow-v { margin: 40px 0 16px; } .fl-arrow-v svg { height: 44px; }
+  .fv-eng { position: relative; left: auto; top: auto; transform: none; margin: -56px auto 0; z-index: 2; gap: 10px; }
+  .fv-arrow { display: none; }
+  .fv-core { height: 42px; padding: 0 16px; }
+  .fv-core-logo { font-size: 15px; } .fv-core-logo .sym-svg { height: 14px; }
+  .fv-steps { width: min(calc(100vw - 40px), 340px); display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .fv-steps-h { grid-column: 1 / -1; }
+  .fv-step { grid-template-columns: 18px 1fr; padding: 8px; row-gap: 5px; }
+  .fv-ja { grid-column: 2; text-align: left; }
 }
 </style>
 </head>
@@ -1313,32 +1312,25 @@ If you want to offset all timestamps of a track such that the first one is zero,
       <span class="spm-co-text">\u30D6\u30E9\u30F3\u30C7\u30A3\u30F3\u30B0\u30FBUX\u8A2D\u8A08\u30FBWeb\u5236\u4F5C\u3092\u8EF8\u306B\u3001\u4F01\u696D\u3084\u7D44\u7E54\u306E\u672A\u6765\u3092\u63CF\u304F\u30C7\u30B6\u30A4\u30F3\u30B9\u30BF\u30B8\u30AA\u3002</span></span></a>`,gi=[{video:"assets/showcase/01.mp4",poster:"assets/showcase/01.jpg"}];function Ui(e=4,t="spm-show",s='style="--i:4"'){let n=(i,r)=>i.video?`<span class="sh-it"><video src="${i.video}#t=${((r*12/e+(i.start??0))%12).toFixed(1)}" ${i.poster?`poster="${i.poster}"`:""} data-start="${(r*12/e+(i.start??0))%12}" muted loop playsinline preload="none" disablepictureinpicture></video></span>`:`<span class="sh-it sh-mosaic" style="--cx:${i.cell[0]};--cy:${i.cell[1]}"></span>`,a=Array.from({length:e},(i,r)=>n(gi[r%gi.length],r)).join("");return`<a class="sh-row ${t}" href="#gallery" ${s} aria-label="Gallery"><span class="spm-show-row"><span class="spm-show-track">${a}${a}</span></span></a>`}function Gi(e,t){if(!t)return e.pause();e.play().catch(()=>{})}function Yi(){return`<div class="spmenu" aria-hidden="true"><div class="spm-top"><nav>${[["About","#about"],["My Textile","#tile"],["Gallery","#gallery"]].map(([t,s],n)=>`<a href="${s}" style="--i:${n}"><span class="ml"><span>${t}</span></span></a>`).join("")}</nav>
   <div class="spm-cta" style="--i:3">${zt("Create","#identity","primary","plus",'data-act="startCreateLink"')}</div></div>
   ${Dl?Pl():Ui(4)}
-  <div class="spm-foot"><a class="spm-small" href="${qi}">Privacy Policy</a><p class="mono-micro c3">\xA9 syncity inc.</p></div></div>`}var zl=["IDENTITY","FREEDOM","DIFFERENCE","MEMORY","CURIOSITY","CULTURE","CONNECTION","CHANGE"],Bl='<svg class="fv-spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1.5 7.3 5 10.8 6.3 7.3 7.6 6 11.1 4.7 7.6 1.2 6.3 4.7 5Z"/><path d="M12 9 12.7 10.8 14.5 11.5 12.7 12.2 12 14 11.3 12.2 9.5 11.5 11.3 10.8Z"/></svg>';function Ol(){let e=(n="h")=>`<span class="fl-arrow fl-arrow-${n}" aria-hidden="true"><svg viewBox="0 0 ${n==="h"?"120 12":"12 120"}" preserveAspectRatio="none">${n==="h"?'<circle cx="3" cy="6" r="2.5"/><line x1="3" y1="6" x2="117" y2="6"/><polyline points="111,1 117,6 111,11"/>':'<circle cx="6" cy="3" r="2.5"/><line x1="6" y1="3" x2="6" y2="117"/><polyline points="1,111 6,117 11,111"/>'}</svg></span>`,t=n=>`<span class="fv-dash">${[1,2,3,4].map(a=>`<i class="${a<=n?"on":""}"></i>`).join("")}</span>`,s=(n,a,i)=>`<div class="fv-step glass" style="--n:${n}"><span class="fv-step-t">${a}<span class="fv-step-j">${i}</span></span>${t(n)}</div>`;return`<figure class="fv" aria-label="textile\u306E\u751F\u6210\u30D5\u30ED\u30FC\uFF1A\u5199\u771F\u3068\u8A00\u8449\u3092\u5165\u529B\u3057\u3001textile\u304C\u6587\u5B57\u306E\u5927\u304D\u3055\u3068\u9593\u9694\u3067\u9854\u3092\u63CF\u304F">
-  <div class="fv-bg" aria-hidden="true"></div>
+  <div class="spm-foot"><a class="spm-small" href="${qi}">Privacy Policy</a><p class="mono-micro c3">\xA9 syncity inc.</p></div></div>`}var zl=["IDENTITY","FREEDOM","DIFFERENCE","MEMORY","CURIOSITY","CULTURE","CONNECTION","CHANGE"],Bl='<svg class="fv-spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1.5 7.3 5 10.8 6.3 7.3 7.6 6 11.1 4.7 7.6 1.2 6.3 4.7 5Z"/><path d="M12 9 12.7 10.8 14.5 11.5 12.7 12.2 12 14 11.3 12.2 9.5 11.5 11.3 10.8Z"/></svg>';function Ol(){let e=(n,a,i)=>`<li class="fv-step" style="--n:${n}"><span class="fv-num">0${n}</span><span class="fv-en">${a}</span><span class="fv-ja">${i}</span></li>`,t=`<ol class="fv-steps"><li class="fv-steps-h">SIZE<i></i>SPACING<i></i>LIGHT</li>${e(1,"Capture","\u5149\u3068\u5F71\u3092\u8AAD\u3080")}${e(2,"Write","\u8A00\u8449\u3092\u6587\u5B57\u306B")}${e(3,"Compose","\u5927\u304D\u3055\u3068\u9593\u9694")}${e(4,"Weave","\u9854\u3092\u7E54\u308A\u4E0A\u3052\u308B")}</ol>`,s='<svg viewBox="0 0 64 12" aria-hidden="true"><circle cx="3" cy="6" r="2.5"/><line x1="3" y1="6" x2="61" y2="6"/><polyline points="55,1 61,6 55,11"/></svg>';return`<figure class="fv" aria-label="textile\u306E\u751F\u6210\u30D5\u30ED\u30FC\uFF1A\u5199\u771F\u3068\u8A00\u8449\u3092\u5165\u529B\u3059\u308B\u3068\u3001textile\u304C\u6587\u5B57\u306E\u5927\u304D\u3055\u3068\u9593\u9694\u3067\u9854\u3092\u63CF\u304F">
+  <div class="fv-face" aria-hidden="true">
+    <img class="fv-l" src="assets/flow/face_al.jpg" alt="" loading="lazy" decoding="async">
+    <img class="fv-r" src="assets/flow/textile_al.jpg" alt="" loading="lazy" decoding="async">
+    <i class="fv-seam"></i>
+  </div>
   <div class="fv-in">
-    <div class="fv-col fv-src">
+    <div class="fv-side fv-src">
       <p class="fv-label">INPUT<i></i>FACE + WORDS</p>
-      <div class="fv-stage">
-        <div class="fv-photo"><img src="assets/flow/face.jpg" alt="" loading="lazy" decoding="async"></div>
-        <div class="fv-chips">${zl.map((n,a)=>`<span class="fv-chip glass" style="--k:${a}">${n}</span>`).join("")}<span class="fv-chip glass fv-more" style="--k:8">${Bl}YOUR WORDS<span class="fv-ell">\u2026</span></span></div>
-      </div>
+      <div class="fv-chips">${zl.map((n,a)=>`<span class="fv-chip glass" style="--k:${a}">${n}</span>`).join("")}<span class="fv-chip fv-more" style="--k:8">${Bl}YOUR WORDS<span class="fv-ell">\u2026</span></span></div>
     </div>
-    ${e("h")}${e("v")}
-    <div class="fv-col fv-eng">
-      <p class="fv-label">SIZE<i></i>SPACING<i></i>LIGHT</p>
-      <div class="fv-stack">
-        ${s(1,"Capture","\u5149\u3068\u5F71\u3092\u8AAD\u3080")}${s(2,"Write","\u8A00\u8449\u3092\u6587\u5B57\u306B\u3059\u308B")}
-        <div class="fv-core"><span class="fv-core-logo">${vi}<span>textile.</span></span><span class="fv-core-sub">Generative engine</span></div>
-        ${s(3,"Compose","\u5927\u304D\u3055\u3068\u9593\u9694\u3092\u6C7A\u3081\u308B")}${s(4,"Weave","\u9854\u3092\u7E54\u308A\u4E0A\u3052\u308B")}
-      </div>
+    <div class="fv-eng">
+      <div class="fv-core-row"><span class="fv-arrow">${s}</span><div class="fv-core"><span class="fv-core-logo">${vi}<span>textile.</span></span></div><span class="fv-arrow">${s}</span></div>
+      ${t}
     </div>
-    ${e("h")}${e("v")}
-    <div class="fv-col fv-out">
+    <div class="fv-side fv-out">
       <p class="fv-label">OUTPUT<i></i>YOUR TEXTILE</p>
-      <div class="fv-stage">
-        <div class="fv-photo fv-result"><img src="assets/flow/textile.jpg" alt="" loading="lazy" decoding="async"></div>
-        <div class="fv-tag glass"><span class="live-dot"></span>\u8A00\u8449\u3060\u3051\u3067\u63CF\u304B\u308C\u305F\u3001\u3042\u306A\u305F\u306E\u9854</div>
-      </div>
+      <p class="fv-out-t">\u8A00\u8449\u3060\u3051\u3067\u63CF\u304B\u308C\u305F\u3001<br>\u3042\u306A\u305F\u306E\u9854\u3002</p>
+      <span class="fv-tag glass"><span class="live-dot"></span>LIVE ARTWORK</span>
     </div>
   </div>
 </figure>`}function Ql(){let e=[["Write","\u8A00\u8449\u3092\u66F8\u304F","\u597D\u304D\u306A\u3082\u306E\u3001\u5927\u5207\u306B\u3057\u3066\u3044\u308B\u3053\u3068\u3001\u3053\u308C\u307E\u3067\u306E\u7D4C\u9A13\u3084\u8A18\u61B6\u3002\u81EA\u5206\u81EA\u8EAB\u3092\u8868\u3059\u8A00\u8449\u3092\u81EA\u7531\u306B\u66F8\u304D\u307E\u3059\u3002"],["Capture","\u5199\u771F\u3092\u53D6\u308A\u8FBC\u3080","\u5199\u771F\u3092\u64AE\u5F71\u3001\u307E\u305F\u306F\u30A2\u30C3\u30D7\u30ED\u30FC\u30C9\u3002\u9854\u306E\u8F2A\u90ED\u3084\u5149\u3068\u5F71\u3092\u8AAD\u307F\u53D6\u308A\u307E\u3059\u3002"],["Create","\u4F5C\u54C1\u3092\u3064\u304F\u308B","\u6587\u5B57\u306E\u5927\u304D\u3055\u3084\u9593\u9694\u306B\u3088\u3063\u3066\u9854\u306E\u9670\u5F71\u3092\u8868\u73FE\u3057\u3001\u3042\u306A\u305F\u306E\u8A00\u8449\u3060\u3051\u3067\u4F5C\u54C1\u3092\u3064\u304F\u308A\u307E\u3059\u3002"],["Join","\u30A2\u30FC\u30C8\u306B\u53C2\u52A0\u3059\u308B","\u5B8C\u6210\u3057\u305F\u4F5C\u54C1\u306F\u3001\u753B\u50CF\u3084\u6620\u50CF\u3068\u3057\u3066\u4FDD\u5B58\u30FB\u5171\u6709\u3067\u304D\u307E\u3059\u3002\u516C\u958B\u3092\u9078\u3076\u3068\u3001Gallery\u306B\u3042\u306A\u305F\u306E\u4F5C\u54C1\u304C\u52A0\u308F\u308A\u307E\u3059\u3002"]],t=[["\u5143\u306E\u5199\u771F\u306F\u4FDD\u5B58\u3057\u307E\u305B\u3093","\u4F5C\u54C1\u306E\u5236\u4F5C\u306B\u5FC5\u8981\u306A\u3001\u5207\u308A\u629C\u304B\u308C\u305F\u5C0F\u3055\u306A\u89E3\u6790\u7528\u753B\u50CF\u3068\u9854\u306E\u4F4D\u7F6E\u60C5\u5831\u306E\u307F\u3092\u4FDD\u6301\u3057\u307E\u3059\u3002"],["\u5236\u4F5C\u306F\u30D6\u30E9\u30A6\u30B6\u5185\u3067\u5B8C\u7D50\u3057\u307E\u3059","\u5199\u771F\u306E\u89E3\u6790\u304B\u3089\u4F5C\u54C1\u306E\u751F\u6210\u3001\u66F8\u304D\u51FA\u3057\u307E\u3067\u3001\u3059\u3079\u3066\u304A\u4F7F\u3044\u306E\u7AEF\u672B\u3067\u51E6\u7406\u3057\u307E\u3059\u3002\u5199\u771F\u3084\u6587\u7AE0\u3092\u5916\u90E8\u306EAI\u306B\u9001\u4FE1\u3059\u308B\u3053\u3068\u306F\u3042\u308A\u307E\u305B\u3093\u3002"],["\u516C\u958B\u3059\u308B\u304B\u3069\u3046\u304B\u306F\u3001\u3042\u306A\u305F\u6B21\u7B2C","\u4F5C\u54C1\u306F\u521D\u671F\u72B6\u614B\u3067\u306F\u975E\u516C\u958B\u3067\u3059\u3002\u516C\u958B\u3059\u308B\u60C5\u5831\u3082\u81EA\u5206\u3067\u9078\u629E\u3067\u304D\u3001\u3044\u3064\u3067\u3082\u975E\u516C\u958B\u306B\u623B\u3059\u3053\u3068\u304C\u3067\u304D\u307E\u3059\u3002"]];return Vi("about")+`
