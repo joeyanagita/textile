@@ -1054,6 +1054,12 @@ html, body { overflow-x: clip; }
   .fv::before { background: linear-gradient(#000, transparent 10%, transparent 92%, rgba(0,0,0,.6)); }
 }
 @media (max-width: 900px) { .fv-chip { border-radius: 3px; } .fv-core { border-radius: var(--r-s); } }
+/* About: flow visual sits right under the hero lead */
+.ab-hero:has(+ .fv) { border-bottom: 0; min-height: 0; padding-bottom: 48px; }
+.about > .fv { grid-column: auto; margin-bottom: 0; }
+@media (max-width: 900px) { .ab-hero:has(+ .fv) { padding-bottom: 8px; } }
+.ab-intro .serif-read { word-break: auto-phrase; }
+@media (max-width: 900px) { .br-pc { display: none; } .ab-intro .ab-k { display: none; } }
 </style>
 </head>
 <body>
@@ -1340,8 +1346,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
       <span class="mono-meta">About</span>
       <h1 class="display-xl">Individual tiles.<br>A collective textile.</h1>
       <p class="ab-lead" lang="ja">\u4E00\u4EBA\u3072\u3068\u308A\u306E\u500B\u6027\u304C\u3001\u65B0\u3057\u3044\u8868\u73FE\u306B\u306A\u308B\u3002</p>
-      <div class="ab-hero-body"><p class="serif-it" lang="ja">textile\u306F\u3001\u81EA\u5206\u306E\u5199\u771F\u3068\u8A00\u8449\u304B\u3089\u3001\u9854\u3092\u6587\u5B57\u3060\u3051\u3067\u63CF\u304F\u30B8\u30A7\u30CD\u30E9\u30C6\u30A3\u30D6\u30A2\u30FC\u30C8\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3067\u3059\u3002\u597D\u304D\u306A\u3082\u306E\u3001\u7D4C\u9A13\u3084\u8A18\u61B6\u3001\u65E5\u3005\u8003\u3048\u3066\u3044\u308B\u3053\u3068\u3002\u3042\u306A\u305F\u81EA\u8EAB\u306E\u8A00\u8449\u304C\u3001\u3042\u306A\u305F\u3092\u8868\u73FE\u3059\u308B\u7D20\u6750\u306B\u306A\u308A\u307E\u3059\u3002</p>
-      <p class="serif-it" lang="ja">\u5171\u901A\u306E\u4ED5\u7D44\u307F\u304B\u3089\u751F\u307E\u308C\u308B\u3001\u305D\u308C\u305E\u308C\u7570\u306A\u308B\u8868\u73FE\u3002<br>\u305D\u306E\u9055\u3044\u3092\u697D\u3057\u3080\u3053\u3068\u304C\u3001textile\u306E\u76EE\u7684\u3067\u3059\u3002</p></div>
+    </section>
+    ${Ol()}
+    <section class="ab-sec ab-intro">
+      <div class="ab-k" aria-hidden="true"></div>
+      <div class="ab-v"><p class="serif-read" lang="ja">textile\u306F\u3001\u81EA\u5206\u306E\u5199\u771F\u3068\u8A00\u8449\u304B\u3089\u3001<br class="br-pc">\u9854\u3092\u6587\u5B57\u3060\u3051\u3067\u63CF\u304F\u30B8\u30A7\u30CD\u30E9\u30C6\u30A3\u30D6\u30A2\u30FC\u30C8\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3067\u3059\u3002</p>
+      <p class="serif-read" lang="ja">\u597D\u304D\u306A\u3082\u306E\u3001\u7D4C\u9A13\u3084\u8A18\u61B6\u3001\u65E5\u3005\u8003\u3048\u3066\u3044\u308B\u3053\u3068\u3002<br class="br-pc">\u3042\u306A\u305F\u81EA\u8EAB\u306E\u8A00\u8449\u304C\u3001\u3042\u306A\u305F\u3092\u8868\u73FE\u3059\u308B\u7D20\u6750\u306B\u306A\u308A\u307E\u3059\u3002</p>
+      <p class="serif-read" lang="ja">\u5171\u901A\u306E\u4ED5\u7D44\u307F\u304B\u3089\u751F\u307E\u308C\u308B\u3001\u305D\u308C\u305E\u308C\u7570\u306A\u308B\u8868\u73FE\u3002<br class="br-pc">\u305D\u306E\u9055\u3044\u3092\u697D\u3057\u3080\u3053\u3068\u304C\u3001textile\u306E\u76EE\u7684\u3067\u3059\u3002</p></div>
     </section>
     <section class="ab-sec">
       <div class="ab-k"><h2 class="heading-m">Text \xD7 Tile</h2></div>
@@ -1349,7 +1360,6 @@ If you want to offset all timestamps of a track such that the first one is zero,
       <p class="serif-read" lang="ja">\u6587\u5B57\u304C\u96C6\u307E\u308A\u3001\u4E00\u4EBA\u306E\u9854\u3092\u63CF\u304F\u3002\u4E00\u4EBA\u3072\u3068\u308A\u306E\u4F5C\u54C1\u304C\u96C6\u307E\u308A\u3001\u4E92\u3044\u306E\u500B\u6027\u304C\u969B\u7ACB\u3064\u3002\u7E54\u7269\u306E\u3088\u3046\u306B\u3001\u7570\u306A\u308B\u3082\u306E\u304C\u5171\u5B58\u3059\u308B\u3053\u3068\u3067\u3001\u65B0\u3057\u3044\u8868\u73FE\u304C\u751F\u307E\u308C\u307E\u3059\u3002</p></div>
     </section>
     <section class="ab-sec">
-      ${Ol()}
       <div class="ab-k"><h2 class="heading-m">How it works</h2></div>
       <div class="ab-v ab-steps">${e.map(([s,n,a])=>`<div class="ab-step"><p class="ab-step-t">${s}<i class="vr"></i><span class="ab-step-j">${n}</span></p><p class="body-s c2" style="margin:0">${a}</p></div>`).join("")}</div>
       ${Ui(10,"ab-show","")}
