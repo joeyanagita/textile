@@ -918,9 +918,16 @@ body.menu-open .spm-co { opacity: 1; transform: none; }
 .spm-co-head .ico svg { width: 14px; height: 14px; }
 .spm-co-text { font-size: 11px; line-height: 1.55; }
 /* ---- launch news: PC bottom-right card / SP bottom bar ---- */
-.news { position: fixed; z-index: 40; right: 32px; bottom: 32px; width: 360px; border-radius: var(--r-m); animation: newsIn .9s var(--ease) 1.2s both; transition: opacity .45s var(--ease), transform .45s var(--ease); }
-.news.out { opacity: 0; transform: translateY(12px); }
-@keyframes newsIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.news { position: fixed; z-index: 40; right: 32px; bottom: 32px; width: 360px; border-radius: var(--r-m); animation: newsUp .9s var(--ease) 1.2s both; transition: transform .45s var(--ease); }
+/* no opacity on the card itself: an ancestor with opacity < 1 breaks backdrop-filter (flashes white on iOS) — fade the layers instead */
+.news-bg, .news-img, .news-body, .news-in { animation: newsFade .9s var(--ease) 1.2s both; }
+.news-in { animation-name: newsShadow; }
+.news.out { transform: translateY(12px); }
+.news.out .news-bg, .news.out .news-img, .news.out .news-body, .news.out .news-x { opacity: 0 !important; transition: opacity .4s var(--ease); animation: none; }
+.news.out .news-in { box-shadow: none; }
+@keyframes newsUp { from { transform: translateY(16px); } to { transform: none; } }
+@keyframes newsFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes newsShadow { from { box-shadow: inset 0 0 0 1px rgba(255,255,255,0); } to { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); } }
 .news-in { position: relative; display: flex; gap: 14px; align-items: stretch; padding: 12px 40px 12px 12px; border-radius: inherit; overflow: hidden; isolation: isolate; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
 .news-bg { position: absolute; inset: 0; z-index: -1; background: rgba(0,0,0,.5); -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1); }
 .news-img { flex: none; width: 64px; min-height: 64px; display: grid; place-items: center; border-radius: var(--r-s); background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.1); color: #fff; }
@@ -943,7 +950,14 @@ body.menu-open .spm-co { opacity: 1; transform: none; }
   .news-text { font-size: 10px; letter-spacing: 0; font-feature-settings: "palt"; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .news-x { top: 50%; right: 8px; margin-top: -13px; }
   body.has-news .hero { padding-bottom: 92px; }
-  body.menu-open .news { opacity: 0; pointer-events: none; }
+  body.menu-open .news { visibility: hidden; pointer-events: none; }
+}
+
+/* PC MV: credit bottom-left, bottom-aligned with the news card; title group lifted */
+.mvcredit { display: none; }
+@media (min-width: 901px) {
+  .mvcredit { display: block; position: fixed; z-index: 6; left: 32px; bottom: 32px; margin: 0; font: 400 12px/1 var(--sans); letter-spacing: .02em; color: rgba(242,241,237,.7); pointer-events: none; animation: newsFade 1s var(--ease) 1s both; }
+  body.route-wall .hero { padding-bottom: 112px; }
 }
 </style>
 </head>
@@ -1180,7 +1194,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   <a class="news-in" href="#about"><span class="news-bg" aria-hidden="true"></span>
     <span class="news-img" aria-hidden="true">${Yo}</span>
     <span class="news-body"><span class="news-tag">News</span><span class="news-text">\u30B8\u30A7\u30CD\u30E9\u30C6\u30A3\u30D6\u30A2\u30FC\u30C8\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u300Ctextile.\u300D\u3092\u516C\u958B\u3057\u307E\u3057\u305F\u3002</span></span></a>
-  <button class="news-x" data-act="closeNews" aria-label="\u9589\u3058\u308B">${Xe.close}</button></div>`;function di(){return Ml(zi())+xl()}var ui=(e,t)=>`<em class="it rise" aria-label="${e}">${Array.from(e).map((s,n)=>`<span class="rl" aria-hidden="true"><span style="--rd:${(t+n*.055).toFixed(3)}s">${s}</span></span>`).join("")}</em><span class="rl dot" aria-hidden="true"><span style="--rd:${(t+e.length*.055).toFixed(3)}s">.</span></span>`;function Vn(){document.querySelectorAll(".hero .it.rise").forEach(e=>{let t=e.nextElementSibling,s=!!t?.classList.contains("dot"),n=(e.getAttribute("aria-label")||"")+(s?".":""),a=[...e.querySelectorAll(".rl"),...s?[t]:[]];if(a.length!==Array.from(n).length)return;a.forEach(h=>h.style.marginRight="0px");let i=document.createElement("span");i.textContent=n,i.style.cssText="position:absolute;left:0;top:0;visibility:hidden;white-space:pre",e.parentElement.appendChild(i);let o=i.firstChild,r=document.createRange(),l=[],c=0;for(let h of Array.from(n))r.setStart(o,c),r.setEnd(o,c+h.length),l.push(r.getBoundingClientRect().left),c+=h.length;r.setStart(o,0),r.setEnd(o,n.length),l.push(r.getBoundingClientRect().right),i.remove(),a.forEach((h,m)=>{let d=l[m+1]-l[m],u=h.getBoundingClientRect().width;h.style.marginRight=`${(d-u).toFixed(2)}px`})})}var zi=()=>'<div class="mvbg"><video src="assets/mv.mp4?v=7" poster="assets/mv.jpg?v=7" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video><span class="mvveil"></span><span class="mvgrain" aria-hidden="true"></span></div>';(()=>{let t=document.createElement("canvas");t.width=t.height=192;let s=t.getContext("2d"),n=s.createImageData(192,192);for(let a=0;a<36864;a++){let o=Math.random()>.82,r=o?150+Math.random()*105:0;n.data[a*4]=n.data[a*4+1]=n.data[a*4+2]=r,n.data[a*4+3]=o?80+Math.random()*175:0}s.putImageData(n,0,0),document.documentElement.style.setProperty("--grain",`url(${t.toDataURL("image/png")})`)})();var Nn=!0;function Ml(e){document.body.classList.remove("menu-open");let t=Nn?" intro":"";return Nn=!1,`<div class="wall mvwall${t}">${e}</div>
+  <button class="news-x" data-act="closeNews" aria-label="\u9589\u3058\u308B">${Xe.close}</button></div>`;function di(){return Ml(zi())+'<p class="mvcredit">Generative art by syncity</p>'+xl()}var ui=(e,t)=>`<em class="it rise" aria-label="${e}">${Array.from(e).map((s,n)=>`<span class="rl" aria-hidden="true"><span style="--rd:${(t+n*.055).toFixed(3)}s">${s}</span></span>`).join("")}</em><span class="rl dot" aria-hidden="true"><span style="--rd:${(t+e.length*.055).toFixed(3)}s">.</span></span>`;function Vn(){document.querySelectorAll(".hero .it.rise").forEach(e=>{let t=e.nextElementSibling,s=!!t?.classList.contains("dot"),n=(e.getAttribute("aria-label")||"")+(s?".":""),a=[...e.querySelectorAll(".rl"),...s?[t]:[]];if(a.length!==Array.from(n).length)return;a.forEach(h=>h.style.marginRight="0px");let i=document.createElement("span");i.textContent=n,i.style.cssText="position:absolute;left:0;top:0;visibility:hidden;white-space:pre",e.parentElement.appendChild(i);let o=i.firstChild,r=document.createRange(),l=[],c=0;for(let h of Array.from(n))r.setStart(o,c),r.setEnd(o,c+h.length),l.push(r.getBoundingClientRect().left),c+=h.length;r.setStart(o,0),r.setEnd(o,n.length),l.push(r.getBoundingClientRect().right),i.remove(),a.forEach((h,m)=>{let d=l[m+1]-l[m],u=h.getBoundingClientRect().width;h.style.marginRight=`${(d-u).toFixed(2)}px`})})}var zi=()=>'<div class="mvbg"><video src="assets/mv.mp4?v=7" poster="assets/mv.jpg?v=7" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video><span class="mvveil"></span><span class="mvgrain" aria-hidden="true"></span></div>';(()=>{let t=document.createElement("canvas");t.width=t.height=192;let s=t.getContext("2d"),n=s.createImageData(192,192);for(let a=0;a<36864;a++){let o=Math.random()>.82,r=o?150+Math.random()*105:0;n.data[a*4]=n.data[a*4+1]=n.data[a*4+2]=r,n.data[a*4+3]=o?80+Math.random()*175:0}s.putImageData(n,0,0),document.documentElement.style.setProperty("--grain",`url(${t.toDataURL("image/png")})`)})();var Nn=!0;function Ml(e){document.body.classList.remove("menu-open");let t=Nn?" intro":"";return Nn=!1,`<div class="wall mvwall${t}">${e}</div>
   <header class="whead${t}"><div class="brand">${Un()}<span class="byline mono-micro c3">by syncity</span></div>
     <nav><a class="tlink" href="#about"><span class="lb">About</span></a><a class="tlink" href="#tile"><span class="lb">My Textile</span></a><a class="tlink" href="#gallery"><span class="lb">Gallery</span></a>${zt("Create","#identity","primary","plus",'data-act="startCreateLink"')}<button class="ibtn menubtn" data-act="menu" aria-label="\u30E1\u30CB\u30E5\u30FC" aria-expanded="false"><i></i><i></i></button></nav></header>
   ${Ni()}
