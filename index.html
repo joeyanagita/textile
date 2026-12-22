@@ -1037,6 +1037,17 @@ html, body { overflow-x: clip; }
   .fv-out { bottom: 6%; }
   .fv-eng { top: 53%; }
 }
+/* v3 tweaks */
+.fv-in { left: 50%; right: auto; width: min(100%, 1200px); transform: translateX(-50%); }
+.fv-more { border-style: solid; }
+.fv-out-t { color: var(--ink); }
+.fv-eng { top: 50%; }
+@media (max-width: 900px) {
+  .fv-in { width: 100%; }
+  .fv-src { left: 0; right: 50%; padding: 0 0 0 20px; align-items: flex-start; text-align: left; }
+  .fv-src .fv-chips { align-items: flex-start; }
+  .fv-eng { top: 50%; }
+}
 </style>
 </head>
 <body>
