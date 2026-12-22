@@ -908,6 +908,15 @@ body.menu-open .spm-co { opacity: 1; transform: none; }
 .spm-co-text { font: 400 12px/1.65 var(--sans); letter-spacing: .03em; color: rgba(242,241,237,.82); }
 .spmenu .spm-top { gap: 24px; }
 @media (max-width: 900px) { .spmenu { justify-content: flex-start; } .spm-co { margin-top: auto; margin-bottom: 18px; } }
+/* v2 tweaks: byline nudge, co-banner padding/type */
+@media (max-width: 900px) { .whead .byline { margin-left: 3px; } }
+.spm-co { align-items: stretch; padding: 12px 14px 12px 12px; gap: 14px; }
+.spm-co-img { width: 72px; height: auto; min-height: 72px; aspect-ratio: auto; align-self: stretch; }
+.spm-co-body { flex: 1; justify-content: center; gap: 5px; }
+.spm-co-head { font-size: 12px; gap: 7px; padding-right: 2px; }
+.spm-co-head .ico { flex: none; width: 16px; height: 16px; }
+.spm-co-head .ico svg { width: 14px; height: 14px; }
+.spm-co-text { font-size: 11px; line-height: 1.55; }
 </style>
 </head>
 <body>
