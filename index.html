@@ -1324,6 +1324,12 @@ body.route-wall .news { z-index: 15; }
 /* v19: no top/bottom fade over the split visual */
 .fv::before { background: linear-gradient(90deg, #000 0, rgba(0,0,0,.65) 14%, transparent 34%, transparent 66%, rgba(0,0,0,.65) 86%, #000 100%); }
 @media (max-width: 900px) { .fv::before { background: none; } }
+/* v20: fade top/bottom on the photo half only */
+.fv-l { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent); }
+@media (max-width: 900px) {
+  .fv-face { -webkit-mask-image: none; mask-image: none; }
+  .fv-l { -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 86%, transparent); }
+}
 </style>
 </head>
 <body>
