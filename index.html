@@ -1622,6 +1622,7 @@ body.menu-open .spm-word .rl > span { animation: letterUp 1.2s var(--ease) forwa
 body.pt-out #pt-veil .pt-img { animation: ptFlicker2 .6s steps(1) infinite; }
 @keyframes ptFlicker2 { 0%, 100% { filter: contrast(.94) brightness(.82); } 33% { filter: contrast(.98) brightness(.92); } 66% { filter: contrast(.92) brightness(.74); } }
 @media (max-width: 900px) { .spmenu { padding-bottom: 33px; } }
+.pt-img::after { content: none; }
 </style>
 </head>
 <body>
