@@ -1435,6 +1435,14 @@ body.route-about.scrolled .whead.solid { background: rgba(0,0,0,.62); -webkit-ba
 .ab-hero-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.58) 40%, rgba(0,0,0,.84) 78%, #000 100%), rgba(0,0,0,.2); }
 /* v36: About hero ends with a clean edge like TOP's MV (no fade into the next section) */
 .ab-hero-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.28) 100%), rgba(0,0,0,.6); }
+/* v37: icons inside buttons a little smaller (buttons unchanged) */
+.btn:not(.text) .ico svg, .ibtn .ico svg { width: 16px; height: 16px; }
+.btn.text .ico svg, .row .ico svg { width: 13px; height: 13px; }
+.chead [data-close] .ico svg { width: 14px; height: 14px; }
+.ab-foot .pagetop .ico svg { width: 12px; height: 12px; }
+.gal-add-plus .ico svg { width: 18px; height: 18px; }
+.tm-plus .ico svg { width: 10px; height: 10px; }
+@media (max-width: 900px) { .tm-plus .ico svg { width: 9px; height: 9px; } }
 </style>
 </head>
 <body>
