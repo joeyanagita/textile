@@ -1379,6 +1379,8 @@ body.route-wall .news { z-index: 15; }
 .tile-own { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .br-sp { display: none; }
 @media (max-width: 900px) { .br-sp { display: inline; } }
+/* v26: SP dialogs centered (margin:auto keeps tall dialogs scrollable from the top) */
+@media (max-width: 900px) { .scrim > * { margin: auto 0; } }
 </style>
 </head>
 <body>
