@@ -1254,6 +1254,11 @@ body.route-wall.scrolled .whead { background: rgba(0,0,0,.62); -webkit-backdrop-
 .ab-foot .pagetop .ico { width: 24px; height: 24px; }
 .ab-foot .pagetop .ico svg { width: 14px; height: 14px; }
 @media (max-width: 900px) { .ab-foot-l { gap: 16px; } .ab-foot .pagetop { gap: 8px; } }
+/* v9: iOS Safari can composite <video> above its absolutely-positioned siblings — force explicit stacking */
+.mvbg { isolation: isolate; }
+.mvbg video { z-index: 0; }
+.mvveil { z-index: 1; -webkit-transform: translateZ(0); transform: translateZ(0); }
+.mvgrain { z-index: 2; }
 </style>
 </head>
 <body>
