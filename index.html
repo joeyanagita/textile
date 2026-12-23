@@ -1536,6 +1536,20 @@ body.menu-open .whead::before { opacity: 0 !important; }
 .ab-cta.tm-cta { transform: none !important; }
 /* the page-enter "rise" animation (fill: both) keeps a transform on the CTA section and breaks its fixed background */
 #app > section.tm-cta { animation: none; }
+/* v52: bars — 10px side inset, Create gap = top gap, lighter fill; softer outlines on line/blur buttons */
+:root { --bar-x: 10px; --edge: rgba(242, 241, 237, .13); --bar-fill: rgba(0, 0, 0, .38); }
+.whead::before, .chead::before, .cfoot::before, .thead::before, .tnav::before, .gbar::before { background: var(--bar-fill); }
+@media (min-width: 901px) { .whead, .chead, .cfoot, .thead, .tnav, .gbar { padding-right: 19px; } }
+@media (max-width: 900px) {
+  :root { --bar-x: 10px; }
+  .whead, .chead, .cfoot, .thead, .tnav, .gbar { padding-left: 26px; padding-right: 19px; }
+}
+/* one rule for outlined / blurred buttons: a quieter edge (hover states keep their own) */
+.btn.secondary, .ibtn, .btn.text .ico, .row .ico { box-shadow: inset 0 0 0 1px var(--edge); }
+.chip { border-color: var(--edge); }
+.tm-plus { box-shadow: inset 0 0 0 1px var(--edge); }
+.tm-sample.on .tm-plus { box-shadow: none; }
+@media (max-width: 900px) { .cfoot, .tnav, .gbar { padding-left: 19px; } }
 </style>
 </head>
 <body>
