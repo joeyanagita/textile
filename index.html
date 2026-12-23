@@ -1697,8 +1697,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
     ${e.map(([s,n])=>`<section class="ab-sec pp-sec"><div class="ab-k"><h2 class="heading-m" lang="ja">${s}</h2></div><div class="ab-v pp-body" lang="ja">${n}</div></section>`).join("")}
     <p class="pp-date mono-micro c3">2026\u5E7412\u670823\u65E5 \u5236\u5B9A</p>
   </main>
-  `+sn()}var br=(t="")=>`<section class="ab-sec ab-intro">
-      <div class="ab-k"><h2 class="heading-m">Statement</h2></div>
+  `+sn()}var br=(t="",e=!1)=>`<section class="ab-sec ab-intro">
+      <div class="ab-k"><h2 class="heading-m">Statement</h2>${e?'<figure class="ab-tt-img"><img src="assets/about/statement.jpg" alt="\u30D6\u30E9\u30A6\u30F3\u7BA1\u306B\u6620\u308B\u3001\u6587\u5B57\u3067\u63CF\u304B\u308C\u305F\u9854" loading="lazy" decoding="async"></figure>':""}</div>
       <div class="ab-v"><p class="serif-read" lang="ja">textile.\u306F\u3001\u81EA\u5206\u306E\u5199\u771F\u3068\u8A00\u8449\u304B\u3089\u3001<br class="br-pc">\u9854\u3092\u6587\u5B57\u3060\u3051\u3067\u63CF\u304F\u30B8\u30A7\u30CD\u30E9\u30C6\u30A3\u30D6\u30A2\u30FC\u30C8\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3067\u3059\u3002</p>
       <p class="serif-read" lang="ja">\u597D\u304D\u306A\u3082\u306E\u3001\u7D4C\u9A13\u3084\u8A18\u61B6\u3001\u65E5\u3005\u8003\u3048\u3066\u3044\u308B\u3053\u3068\u3002<br class="br-pc">\u76EE\u306B\u306F\u898B\u3048\u306A\u3044\u4E00\u4EBA\u3072\u3068\u308A\u306E\u500B\u6027\u3092\u3001<br class="br-pc">\u305D\u306E\u4EBA\u81EA\u8EAB\u306E\u8A00\u8449\u306B\u3088\u3063\u3066\u53EF\u8996\u5316\u3057\u307E\u3059\u3002</p>
       <p class="serif-read" lang="ja">\u540C\u3058\u4ED5\u7D44\u307F\u304B\u3089\u751F\u307E\u308C\u308B\u3001\u305D\u308C\u305E\u308C\u7570\u306A\u308B\u8096\u50CF\u3002<br class="br-pc">\u4E00\u3064\u3072\u3068\u3064\u304C\u96C6\u307E\u308B\u3053\u3068\u3067\u3001<br class="br-pc">\u4E92\u3044\u306E\u9055\u3044\u304C\u4E00\u3064\u306E\u4F5C\u54C1\u3092\u5F62\u3065\u304F\u308A\u307E\u3059\u3002</p>
@@ -1758,7 +1758,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       <div class="ab-v"><p class="serif-read" lang="ja">textile.\u3068\u3044\u3046\u540D\u524D\u306F\u3001Text\uFF08\u6587\u7AE0\uFF09\u3068Tile\uFF08\u30BF\u30A4\u30EB\uFF09\u3092\u7D44\u307F\u5408\u308F\u305B\u305F\u3082\u306E\u3067\u3059\u3002</p>
       <p class="serif-read" lang="ja">\u6587\u5B57\u304C\u96C6\u307E\u308A\u3001\u4E00\u4EBA\u306E\u9854\u3092\u63CF\u304F\u3002\u4E00\u4EBA\u3072\u3068\u308A\u306E\u4F5C\u54C1\u304C\u96C6\u307E\u308A\u3001\u4E92\u3044\u306E\u500B\u6027\u304C\u969B\u7ACB\u3064\u3002\u7E54\u7269\u306E\u3088\u3046\u306B\u3001\u7570\u306A\u308B\u3082\u306E\u304C\u5171\u5B58\u3059\u308B\u3053\u3068\u3067\u3001\u65B0\u3057\u3044\u8868\u73FE\u304C\u751F\u307E\u308C\u307E\u3059\u3002</p></div>
     </section>
-    ${br()}
+    ${br("",!0)}
     <section class="ab-sec ab-how">
       <div class="ab-k"><h2 class="heading-m">How it works</h2></div>
       <div class="ab-v ab-steps">${t.map(([s,n,a])=>`<div class="ab-step"><p class="ab-step-t">${s}<i class="vr"></i><span class="ab-step-j">${n}</span></p><p class="body-s c2" style="margin:0">${a}</p></div>`).join("")}</div>
