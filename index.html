@@ -1489,6 +1489,8 @@ body.route-about.scrolled .whead.solid { background: rgba(0,0,0,.62); -webkit-ba
 @media (hover: hover) { .news-in:hover .news-img { clip-path: none; transform: scale(.92); } }
 .tm-sample .tm-srcimg { transform-origin: 0 100%; transition: transform .5s var(--ease), opacity .4s var(--ease); }
 .tm-sample.on .tm-srcimg { transform: scale(.86); }
+/* v46: Text × Tile / Statement — text column starts on the screen centre line (PC) */
+@media (min-width: 901px) { .ab-sec.ab-tt { column-gap: 0; } .ab-tt .ab-v { padding-right: 64px; } }
 </style>
 </head>
 <body>
