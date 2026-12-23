@@ -1420,6 +1420,11 @@ body.route-about.scrolled .whead.solid { background: rgba(0,0,0,.62); -webkit-ba
   .ab-tt .ab-tt-text { margin-top: 20px; }
   .ab-tt .ab-tt-img { margin-top: 12px; }
 }
+/* v33: Text × Tile — photo left, title + text right (PC) */
+@media (min-width: 901px) {
+  .ab-tt .ab-v { order: -1; justify-content: flex-start; }
+  .ab-tt .ab-k { padding-top: 4px; }
+}
 </style>
 </head>
 <body>
