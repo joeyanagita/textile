@@ -1321,6 +1321,9 @@ body.route-wall .news { z-index: 15; }
 /* v18 */
 .gal-add-box { border-radius: var(--r-m); }
 .gal-add-cap { color: var(--ink); }
+/* v19: no top/bottom fade over the split visual */
+.fv::before { background: linear-gradient(90deg, #000 0, rgba(0,0,0,.65) 14%, transparent 34%, transparent 66%, rgba(0,0,0,.65) 86%, #000 100%); }
+@media (max-width: 900px) { .fv::before { background: none; } }
 </style>
 </head>
 <body>
