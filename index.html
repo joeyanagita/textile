@@ -1503,6 +1503,35 @@ body.pt-in #pt-veil { opacity: 0; transition: opacity .8s cubic-bezier(.22, 1, .
 /* v49: privacy section titles smaller */
 .pp-sec .heading-m { font-size: 20px; letter-spacing: -0.01em; }
 @media (max-width: 900px) { .pp-sec .heading-m { font-size: 17px; } }
+/* v50: floating header / footer bars — inset from the screen edges, rounded, same blur */
+:root { --bar-x: 12px; --bar-y: 8px; --bar-r: 14px; }
+@media (max-width: 900px) { :root { --bar-x: 10px; --bar-y: 8px; --bar-r: 12px; } }
+.whead, .whead.solid, .chead, .cfoot,
+body.route-wall.scrolled .whead, body.route-about.scrolled .whead.solid, body.route-about .whead.solid {
+  background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-color: transparent !important; box-shadow: none !important; isolation: isolate;
+}
+.whead::before, .chead::before, .cfoot::before {
+  content: ""; position: absolute; z-index: -1; left: var(--bar-x); right: var(--bar-x); top: var(--bar-y); bottom: var(--bar-y);
+  border-radius: var(--bar-r); background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px var(--line-subtle); pointer-events: none; transition: opacity .4s var(--ease);
+}
+.whead::before { opacity: 0; }
+.whead.solid::before, body.route-wall.scrolled .whead::before { opacity: 1; }
+body.route-about .whead.solid::before { opacity: 0; }
+body.route-about.scrolled .whead.solid::before { opacity: 1; }
+body.menu-open .whead::before { opacity: 0 !important; }
+@media (max-width: 900px) { .chead::before { top: 6px; bottom: 6px; border-radius: 10px; } }
+/* a slightly smaller logo so the bar doesn't feel cramped */
+.whead .logo .logo-svg, .chead .logo .logo-svg { height: 26px; }
+@media (max-width: 900px) { .whead .logo .logo-svg, .chead .logo .logo-svg { height: 22px; } }
+/* same floating bar on the work page header / bottom nav and the gallery bar */
+.thead, .tnav, .gbar { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-color: transparent !important; box-shadow: none !important; isolation: isolate; }
+.thead::before, .tnav::before, .gbar::before {
+  content: ""; position: absolute; z-index: -1; left: var(--bar-x); right: var(--bar-x); top: var(--bar-y); bottom: var(--bar-y);
+  border-radius: var(--bar-r); background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px var(--line-subtle); pointer-events: none;
+}
+.gbar { position: relative; }
 </style>
 </head>
 <body>
