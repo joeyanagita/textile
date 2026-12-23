@@ -1093,8 +1093,8 @@ html, body { overflow-x: clip; }
 .fv-card-r { right: 32px; }
 /* the thirds grid shown while taking/cropping the photo */
 .fv-grid { position: absolute; inset: 0; pointer-events: none; background:
-  linear-gradient(90deg, transparent calc(33.333% - .5px), rgba(242,241,237,.35) calc(33.333% - .5px), rgba(242,241,237,.35) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(242,241,237,.35) calc(66.666% - .5px), rgba(242,241,237,.35) calc(66.666% + .5px), transparent calc(66.666% + .5px)),
-  linear-gradient(transparent calc(33.333% - .5px), rgba(242,241,237,.35) calc(33.333% - .5px), rgba(242,241,237,.35) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(242,241,237,.35) calc(66.666% - .5px), rgba(242,241,237,.35) calc(66.666% + .5px), transparent calc(66.666% + .5px)); }
+  linear-gradient(90deg, transparent calc(33.333% - .5px), rgba(242,241,237,.16) calc(33.333% - .5px), rgba(242,241,237,.16) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(242,241,237,.16) calc(66.666% - .5px), rgba(242,241,237,.16) calc(66.666% + .5px), transparent calc(66.666% + .5px)),
+  linear-gradient(transparent calc(33.333% - .5px), rgba(242,241,237,.16) calc(33.333% - .5px), rgba(242,241,237,.16) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(242,241,237,.16) calc(66.666% - .5px), rgba(242,241,237,.16) calc(66.666% + .5px), transparent calc(66.666% + .5px)); }
 @media (max-width: 900px) {
   .fv { height: auto; }
   .fv-side { top: 6%; }
@@ -1559,6 +1559,9 @@ body.menu-open .whead::before { opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) { .ab-tt-img img, .ab-hero-bg img { opacity: 1; transform: none; } }
 .seg { border-color: var(--edge); }
 .fv-more { border-color: var(--edge); }
+
+/* v54: flow-visual cards — frame uses the common edge colour, grid lines quieter */
+.fv-card::after { box-shadow: inset 0 0 0 1px var(--edge); }
 </style>
 </head>
 <body>
