@@ -1354,6 +1354,10 @@ body.route-wall .news { z-index: 15; }
   .tm-words-l { font-size: 9px; gap: 2px 7px; letter-spacing: .04em; }
 }
 .ab-sec.ab-how { border-bottom: 0; }
+/* v23: close icon on whole pixels (was at y=.5 → blurred/shifted X) */
+.chead [data-close] { height: 26px; }
+.chead [data-close] .ico svg { width: 16px; height: 16px; }
+.chead [data-close] { position: relative; top: .5px; }
 </style>
 </head>
 <body>
