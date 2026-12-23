@@ -1476,6 +1476,19 @@ body.route-about.scrolled .whead.solid { background: rgba(0,0,0,.62); -webkit-ba
 .ab-ext .ico svg { width: 14px; height: 14px; }
 @media (max-width: 900px) { .ab-step-t { font-size: 18px; } .ab-ext { font-size: 15px; } }
 .ab-ext .ico svg { width: 16px; height: 16px; }
+/* v44: NEWS hover — underline the text, thumbnail tile shrinks like the Create button */
+.news-text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: transparent; transition: text-decoration-color .4s var(--ease), color .3s var(--ease); }
+.news-img { clip-path: inset(0 round var(--r-s)); transition: clip-path .5s var(--ease); }
+@media (hover: hover) {
+  .news-in:hover .news-text { text-decoration-color: currentColor; }
+  .news-in:hover .news-img { clip-path: inset(3px round calc(var(--r-s) - 1px)); }
+}
+@media (max-width: 900px) { .news-img { clip-path: inset(0 round 3px); } }
+/* v45: hover shrink — NEWS thumbnail and the sample's source photo */
+.news-img { clip-path: none; transition: transform .5s var(--ease); }
+@media (hover: hover) { .news-in:hover .news-img { clip-path: none; transform: scale(.92); } }
+.tm-sample .tm-srcimg { transform-origin: 0 100%; transition: transform .5s var(--ease), opacity .4s var(--ease); }
+.tm-sample.on .tm-srcimg { transform: scale(.86); }
 </style>
 </head>
 <body>
