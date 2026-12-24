@@ -1677,6 +1677,17 @@ body.pt-out #pt-veil .pt-img { animation-name: ptFlicker3; }
   .cfoot .acts > [data-save], .cfoot .acts-go > .btn:not(.backbtn) { width: 100%; min-width: 0; padding: 0 10px; justify-content: center; gap: 8px; }
   .cfoot .acts .btn .lb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+/* v68: PC Craft — the preview stays put (sized to fit the window) while the controls scroll past it */
+@media (min-width: 901px) {
+  .craft { --pvs: min(640px, calc(100svh - 252px), calc(100vw - 440px - 120px - 64px)); grid-template-columns: var(--pvs) 440px; align-items: start; }
+  .craft > div:first-child { position: sticky; top: calc(var(--header) + 32px); }
+  .craft .pv { width: var(--pvs); height: var(--pvs); aspect-ratio: auto; }
+  .craft .controls { padding-bottom: 24px; }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .craft { --pvs: min(560px, calc(100svh - 252px), calc(100vw - 400px - 56px - 64px)); grid-template-columns: var(--pvs) minmax(0, 400px); }
+}
+@media (min-width: 901px) { .craft .meta-row { max-width: var(--pvs); flex-wrap: wrap; } }
 </style>
 </head>
 <body>
