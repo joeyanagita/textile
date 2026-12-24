@@ -1745,6 +1745,10 @@ body.pt-out #pt-veil .pt-img { animation-name: ptFlicker3; }
 .thead { position: sticky; } .thead .viewseg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 /* v80: answer fields — the 「Q.」 mark in white */
 .qmark { color: var(--ink); }
+/* v81: work header — the switch is out of flow, so pin the close control to the right column again */
+.thead .r { grid-column: 3; justify-self: end; }
+/* reading (PC): the text and the facts start level with the artwork on the left (which sits 40px down) */
+@media (min-width: 901px) { .reading > article, .reading > .facts { padding-top: 40px; } }
 </style>
 </head>
 <body>
