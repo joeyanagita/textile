@@ -1708,6 +1708,15 @@ body.pt-out #pt-veil .pt-img { animation-name: ptFlicker3; }
 .ctip { border-radius: var(--r-xs); }
 .pill { border-radius: var(--r-xs); }
 .fv-core-mark .mark-svg { flex: none; }
+/* v72: TOP gallery words — English follows the body rule (Geist, no tracking); Japanese unchanged */
+.tm-words-l:not(:lang(ja)) { font: 500 13px/1.75 var(--sans); letter-spacing: .02em; }
+@media (max-width: 900px) { .tm-words-l:not(:lang(ja)) { font-size: 10px; letter-spacing: .02em; } }
+/* v73: modal windows (share, publish, confirm…) — translucent with background blur, like the floating bars */
+.scrim { background: rgba(0, 0, 0, .42); }
+.dialog .card, .card.dialog, .scrim .card, .camcard {
+  background: rgba(0, 0, 0, .38); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  border-color: var(--edge);
+}
 </style>
 </head>
 <body>
