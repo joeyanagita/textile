@@ -1627,6 +1627,12 @@ body.pt-out #pt-veil .pt-img { animation: ptFlicker2 .6s steps(1) infinite; }
 .rv-p .rv-pl { display: block; opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(.05s + var(--rl) * .08s); }
 .rv-p.is-v .rv-pl { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv-p .rv-pl { opacity: 1; transform: none; transition: none; } }
+/* v62: page-change flash — darker, rounded */
+#pt-veil .pt-img { border-radius: 10px; filter: contrast(.9) brightness(.6); }
+#pt-veil .pt-img::before { background: radial-gradient(closest-side, rgba(0,0,0,.08) 45%, rgba(0,0,0,.55)); }
+body.pt-out #pt-veil .pt-img { animation-name: ptFlicker3; }
+@keyframes ptFlicker3 { 0%, 100% { filter: contrast(.9) brightness(.6); } 33% { filter: contrast(.94) brightness(.68); } 66% { filter: contrast(.88) brightness(.54); } }
+@media (max-width: 900px) { #pt-veil .pt-img { border-radius: 8px; } }
 </style>
 </head>
 <body>
