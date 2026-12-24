@@ -1728,6 +1728,8 @@ body.pt-out #pt-veil .pt-img { animation-name: ptFlicker3; }
   .q-in textarea::placeholder { color: transparent; }
   .q-in textarea:not(:placeholder-shown) + .q-ph { display: none; }
 }
+/* v76: answer fields — no side padding, so the caret starts on the content's left edge like the label above */
+.q textarea { padding-left: 0; padding-right: 0; }
 </style>
 </head>
 <body>
