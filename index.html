@@ -1717,6 +1717,9 @@ body.pt-out #pt-veil .pt-img { animation-name: ptFlicker3; }
   background: rgba(0, 0, 0, .38); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
   border-color: var(--edge);
 }
+/* v74: SP — rule for every floating bar: a control at the bar's edge sits as far from the side as from the top/bottom.
+   Work-page back (26px icon in a 56px bar) → 15px side gap, same as the Create close. Checked by test/bars_sp.mjs. */
+@media (max-width: 900px) { .thead { padding-left: 25px; } }
 </style>
 </head>
 <body>
