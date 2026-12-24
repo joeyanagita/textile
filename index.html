@@ -1763,6 +1763,9 @@ html, body, * { scrollbar-width: none; }
 /* v84: scroll thumb driven by the page's scroll timeline (compositor), JS only shows / hides it */
 @keyframes sbarMove { from { transform: translate3d(0, 6px, 0); } to { transform: translate3d(0, calc(6px + var(--sbt, 0px)), 0); } }
 #sbar.sd { animation: sbarMove linear both; animation-timeline: scroll(root block); }
+/* rail: no blur over the board image, no outline */
+.rail { border: 0; }
+.rail::after { -webkit-backdrop-filter: none; backdrop-filter: none; }
 </style>
 </head>
 <body>
